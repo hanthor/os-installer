@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 
+import copy
 from enum import Enum
 from pathlib import Path
 from threading import Lock
@@ -155,7 +156,7 @@ def _validate(variables):
 
 class Config:
     def __init__(self):
-        self.variables = default_config
+        self.variables = copy.deepcopy(default_config)
         self.subscription_lock = Lock()
         self.subscriptions = {}
         self.initialized = False
@@ -253,6 +254,10 @@ class Config:
 
         self.base_path = Path('')
 
+        # Start from pristine defaults so a repeated init() neither inherits
+        # previously loaded values nor compounds _preprocess_values().
+        self.variables = copy.deepcopy(default_config)
+
         use_default_error = None
         try:
             with open(config_path, 'r') as file:
@@ -270,7 +275,7 @@ class Config:
 
         if use_default_error:
             print(f'{use_default_error}. Running in demo mode.')
-            self.variables = default_config
+            self.variables = copy.deepcopy(default_config)
 
             # Test default config to assure it doesn't contain errors
             if self.run_mode == RunMode.test and not _validate(default_config):
