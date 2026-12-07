@@ -62,7 +62,6 @@ class StateMachine:
             use_fixed_language = use_fixed_language.result()
             config.set('language_use_fixed', use_fixed_language)
         return not use_fixed_language
-        list(filter(self._is_page_available, page_order))
 
     def _offer_encryption(self):
         encryption_settings = config.get('disk_encryption')
