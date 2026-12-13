@@ -168,7 +168,7 @@ class Config:
             traceback.print_stack()
 
     def _load_from_file(self, file):
-        config_from_file = yaml.load(file, Loader=yaml.Loader)
+        config_from_file = yaml.load(file, Loader=yaml.SafeLoader)
         for config_property in config_from_file:
             if config_property in legacy_values:
                 self._handle_legacy(
