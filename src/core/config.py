@@ -331,7 +331,7 @@ class Config:
     def unsubscribe(self, obj):
         with self.subscription_lock:
             for subs in self.subscriptions.values():
-                for func in subs:
+                for func in list(subs):
                     if hasattr(func, '__self__') and func.__self__ == obj:
                         subs.remove(func)
 
